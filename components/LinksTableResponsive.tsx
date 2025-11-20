@@ -61,22 +61,13 @@ const LinksTableResponsive = ({
                       href={`/code/${l.code}`}
                       className="font-medium text-indigo-600 dark:text-indigo-400 hover:underline"
                     >
-                      {l.code}
+                      /{l.code}
                     </a>
-                    <div className="text-gray-500 dark:text-gray-400 text-xs">
-                      {shortUrl}
-                    </div>
                   </td>
                   <td className="py-3 px-4 max-w-[360px]">
-                    <a
-                      href={l.url}
-                      className="text-blue-600 dark:text-blue-400 hover:underline"
-                      target="_blank"
-                      rel="noreferrer"
-                      title={l.url}
-                    >
+                    <div className="text-gray-500 dark:text-gray-400 text-xs">
                       {withEllipsis(l.url, 30)}
-                    </a>
+                    </div>
                   </td>
                   <td className="py-3 px-4 text-gray-700 dark:text-gray-300">
                     {l.totalClicks}
@@ -115,20 +106,15 @@ const LinksTableResponsive = ({
                   href={`/code/${l.code}`}
                   className="font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
                 >
-                  {l.code}
+                  /{l.code}
                 </a>
                 <CopyButton text={shortUrl} />
               </div>
               <div className="text-sm text-gray-700 dark:text-gray-300 mb-1">
                 <span className="font-medium">URL:</span>{" "}
-                <a
-                  href={l.url}
-                  className="text-blue-600 dark:text-blue-400 hover:underline wrap-break-word"
-                  target="_blank"
-                  rel="noreferrer"
-                >
+                <div className="text-gray-500 dark:text-gray-400 wrap-break-word">
                   {withEllipsis(l.url, 30)}
-                </a>
+                </div>
               </div>
               <div className="text-sm text-gray-700 dark:text-gray-300">
                 <span className="font-medium">Clicks:</span> {l.totalClicks}

@@ -1,14 +1,14 @@
-import { NextResponse } from "next/server";
-import { connectDB } from "@/lib/mongoose";
+import { NextResponse, NextRequest } from "next/server";
+import { connectDB } from "@/lib/db";
 import Link from "@/models/Link";
 import { isValidCode } from "@/lib/validation";
 
 export const GET = async (
-  _req: Request,
+  _req: NextRequest,
   { params }: { params: { code: string } }
 ) => {
   await connectDB();
-  const { code } = params;
+  const { code } = await params;
   if (!isValidCode(code)) return new NextResponse("Not found", { status: 404 });
 
   const link = await Link.findOne({ code });
@@ -17,7 +17,7 @@ export const GET = async (
 };
 
 export const DELETE = async (
-  _req: Request,
+  _req: NextRequest,
   { params }: { params: { code: string } }
 ) => {
   await connectDB();

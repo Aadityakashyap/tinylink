@@ -10,12 +10,16 @@ A tiny URL shortener built with Next.js, Tailwind CSS, and MongoDB. Supports cre
 - Dashboard with search, delete link button, copy buttons, table
 - Health endpoint `/healthz` returns JSON
 
+---
+
 ## Tech
 
 - Next.js 16
 - Tailwind CSS
 - MongoDB
 - Deployed on Vercel
+
+---
 
 ## Getting started
 
@@ -42,12 +46,16 @@ npm run dev
 
 Visit http://localhost:3000
 
+---
+
 ## Routes
 
 - `/` → Dashboard
 - `/code/:code` → Statistics page
 - `/:code` → Redirect to Target URL
 - `/healthz` → Health JSON
+
+---
 
 ## Deployment
 
@@ -59,5 +67,3 @@ Visit http://localhost:3000
   - `APP_VERSION` (e.g., `1.0`)
 - Add build command: `npm run build`
 - Deploy
-
-```

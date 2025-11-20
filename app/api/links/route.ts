@@ -1,5 +1,5 @@
-import { NextResponse } from "next/server";
-import { connectDB } from "@/lib/mongoose";
+import { NextResponse, NextRequest } from "next/server";
+import { connectDB } from "@/lib/db";
 import Link from "@/models/Link";
 import { isValidCode, isValidUrl } from "@/lib/validation";
 
@@ -19,7 +19,7 @@ export const GET = async () => {
   return NextResponse.json(links);
 };
 
-export const POST = async (req: Request) => {
+export const POST = async (req: NextRequest) => {
   await connectDB();
   const body = await req.json();
   const url = body?.url;

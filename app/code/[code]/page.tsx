@@ -1,5 +1,5 @@
 import ClickChart from "@/components/ClickChart";
-import { connectDB } from "@/lib/mongoose";
+import { connectDB } from "@/lib/db";
 import Link, { ILink } from "@/models/Link";
 
 export const dynamic = "force-dynamic";
@@ -26,7 +26,7 @@ const CodeStatsPage = async ({ params }: { params: { code: string } }) => {
   return (
     <section className="space-y-6">
       <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100">
-        Stats for "{link.code}"
+        Statistics for "{link.code}"
       </h1>
 
       <div className="grid gap-6 sm:grid-cols-2">
@@ -36,32 +36,27 @@ const CodeStatsPage = async ({ params }: { params: { code: string } }) => {
           </h2>
           <dl className="space-y-3">
             <div>
-              <dt className="text-gray-500 dark:text-gray-400">Short code</dt>
+              <dt className="text-gray-500 dark:text-gray-400">Short code:</dt>
               <dd className="font-mono text-gray-900 dark:text-gray-100">
                 {link.code}
               </dd>
             </div>
             <div>
-              <dt className="text-gray-500 dark:text-gray-400">Target URL</dt>
+              <dt className="text-gray-500 dark:text-gray-400">Target URL:</dt>
               <dd>
-                <a
-                  href={link.url}
-                  className="text-indigo-600 dark:text-indigo-400 hover:underline wrap-break-word"
-                  target="_blank"
-                  rel="noreferrer"
-                >
+                <span className="font-mono text-gray-900 dark:text-gray-100">
                   {link.url}
-                </a>
+                </span>
               </dd>
             </div>
             <div>
-              <dt className="text-gray-500 dark:text-gray-400">Total clicks</dt>
+              <dt className="text-gray-500 dark:text-gray-400">Total clicks:</dt>
               <dd className="text-gray-900 dark:text-gray-100">
                 {link.totalClicks}
               </dd>
             </div>
             <div>
-              <dt className="text-gray-500 dark:text-gray-400">Last clicked</dt>
+              <dt className="text-gray-500 dark:text-gray-400">Last clicked:</dt>
               <dd className="text-gray-900 dark:text-gray-100">
                 {link.lastClicked
                   ? new Date(link.lastClicked).toLocaleString()
@@ -69,7 +64,7 @@ const CodeStatsPage = async ({ params }: { params: { code: string } }) => {
               </dd>
             </div>
             <div>
-              <dt className="text-gray-500 dark:text-gray-400">Created</dt>
+              <dt className="text-gray-500 dark:text-gray-400">Created:</dt>
               <dd className="text-gray-900 dark:text-gray-100">
                 {new Date(link.createdAt).toLocaleString()}
               </dd>
@@ -85,6 +80,8 @@ const CodeStatsPage = async ({ params }: { params: { code: string } }) => {
             <a
               href={`/${link.code}`}
               className="rounded-lg bg-indigo-600 dark:bg-indigo-500 text-white px-4 py-2 font-medium shadow-sm hover:bg-indigo-700 dark:hover:bg-indigo-400 transition-colors duration-200"
+              target="_blank"
+              rel="noreferrer"
             >
               Visit redirect
             </a>

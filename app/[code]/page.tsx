@@ -1,4 +1,4 @@
-import { connectDB } from "@/lib/mongoose";
+import { connectDB } from "@/lib/db";
 import Link from "@/models/Link";
 import { notFound, redirect } from "next/navigation";
 import { isValidCode } from "@/lib/validation";
